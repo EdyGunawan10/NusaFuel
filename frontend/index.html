@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NusaFuel SPBU Management System">
+  <title>NusaFuel SPBU</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand"><span class="logo">N</span><div><strong>NusaFuel</strong><small>SPBU MANAGEMENT</small></div></div>
+      <div class="login-copy">
+        <span class="eyebrow">OPERASIONAL TERINTEGRASI</span>
+        <h1>Kelola SPBU lebih cepat dan akurat.</h1>
+        <p>Transaksi, stok tangki, dispenser, riwayat, dan laporan dalam satu aplikasi.</p>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <label>Username<input id="username" value="admin" required></label>
+        <label>Password<input id="password" type="password" value="admin123" required></label>
+        <button class="btn btn-primary" type="submit">Masuk ke Dashboard</button>
+      </form>
+      <div class="demo-box"><b>Akun demo:</b> admin/admin123 atau operator/operator123</div>
+      <p class="watermark">Developed for Edy Gunawan • © 2026</p>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand sidebar-brand"><span class="logo">N</span><div><strong>NusaFuel</strong><small>SPBU MANAGEMENT</small></div></div>
+      <nav>
+        <button class="nav active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav" data-page="transaction">▣ <span>Transaksi</span></button>
+        <button class="nav" data-page="stock">◫ <span>Stok BBM</span></button>
+        <button class="nav" data-page="pumps">⛽ <span>Dispenser</span></button>
+        <button class="nav" data-page="history">≡ <span>Riwayat</span></button>
+        <button class="nav" data-page="reports">▥ <span>Laporan</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="station"><i></i><div><b>SPBU 54.801.01</b><small>Denpasar • Online</small></div></div>
+        <button id="logoutBtn" class="btn btn-ghost">Keluar</button>
+        <p class="watermark side">Edy Gunawan • 2026</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><button id="menuBtn" class="icon-btn">☰</button><div><small id="dateText"></small><h2 id="pageTitle">Dashboard Operasional</h2></div></div>
+        <div class="topbar-right"><button id="themeBtn" class="icon-btn">◐</button><div class="user"><span id="avatar">A</span><div><b id="userName">Administrator</b><small id="userRole">Admin</small></div></div></div>
+      </header>
+
+      <section id="dashboardPage" class="page active">
+        <div class="hero"><div><span class="eyebrow light">LIVE OPERATION</span><h1>Selamat datang, <span id="welcome">Administrator</span>.</h1><p>Pantau performa SPBU dan kendalikan aktivitas operasional.</p></div><button class="btn btn-light" data-go="transaction">+ Transaksi Baru</button></div>
+        <div class="stats">
+          <article><small>Pendapatan Hari Ini</small><strong id="todayRevenue">Rp0</strong><span id="todayCount">0 transaksi</span></article>
+          <article><small>BBM Terjual</small><strong id="todayLiters">0 L</strong><span>Volume hari ini</span></article>
+          <article><small>Stok Tersedia</small><strong id="totalStock">0 L</strong><span id="stockPercent">0% kapasitas</span></article>
+          <article><small>Dispenser Aktif</small><strong id="activePumps">0/0</strong><span>Unit operasional</span></article>
+        </div>
+        <div class="grid two">
+          <article class="panel"><div class="panel-head"><div><span class="eyebrow">PERFORMA</span><h3>Penjualan per Produk</h3></div><span class="badge">Hari ini</span></div><div id="salesChart" class="chart"></div></article>
+          <article class="panel"><div class="panel-head"><div><span class="eyebrow">MONITORING</span><h3>Status Tangki</h3></div></div><div id="tankSummary" class="tank-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">AKTIVITAS TERBARU</span><h3>Transaksi Terakhir</h3></div><button class="link-btn" data-go="history">Riwayat lengkap</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Waktu</th><th>Produk</th><th>Volume</th><th>Total</th><th>Pembayaran</th></tr></thead><tbody id="recentTable"></tbody></table></div></article>
+      </section>
+
+      <section id="transactionPage" class="page">
+        <div class="heading"><span class="eyebrow">POINT OF SALE</span><h1>Transaksi Penjualan BBM</h1><p>Catat pengisian BBM dan proses pembayaran pelanggan.</p></div>
+        <div class="grid transaction-grid">
+          <form id="transactionForm" class="panel">
+            <div class="panel-head"><div><span class="eyebrow">INPUT TRANSAKSI</span><h3>Detail Pengisian</h3></div></div>
+            <div class="form-grid">
+              <label>Produk BBM<select id="fuelSelect" required></select></label>
+              <label>Nomor Dispenser<select id="pumpSelect" required></select></label>
+              <label>Volume (Liter)<input id="litersInput" type="number" min="0.1" step="0.1" value="10" required></label>
+              <label>Metode Pembayaran<select id="paymentSelect"><option>Tunai</option><option>QRIS</option><option>Kartu Debit</option><option>Kartu Kredit</option><option>Fleet Card</option></select></label>
+              <label>Uang Diterima<input id="cashInput" type="number" min="0" step="1000" placeholder="Khusus pembayaran tunai"></label>
+              <label>Nomor Kendaraan<input id="vehicleInput" maxlength="12" placeholder="DK 1234 AB"></label>
+            </div>
+            <div class="quick"><span>Pilihan cepat:</span><button type="button" data-liter="5">5 L</button><button type="button" data-liter="10">10 L</button><button type="button" data-liter="20">20 L</button><button type="button" data-liter="30">30 L</button></div>
+            <button class="btn btn-primary full" type="submit">Proses Transaksi</button>
+          </form>
+          <aside class="panel receipt">
+            <div class="brand receipt-brand"><span class="logo">N</span><strong>NusaFuel</strong></div><p>SPBU 54.801.01 • Denpasar</p><hr>
+            <div><span>Produk</span><b id="rFuel">-</b></div><div><span>Harga/Liter</span><b id="rPrice">Rp0</b></div><div><span>Volume</span><b id="rLiters">0 L</b></div><div><span>Pembayaran</span><b id="rPayment">Tunai</b></div><hr>
+            <div class="receipt-total"><span>Total</span><b id="rTotal">Rp0</b></div><div><span>Kembalian</span><b id="rChange">Rp0</b></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="stockPage" class="page"><div class="heading"><span class="eyebrow">INVENTORY</span><h1>Monitoring Stok BBM</h1><p>Pantau kapasitas tangki dan lakukan penyesuaian stok.</p></div><div id="stockCards" class="card-grid"></div></section>
+      <section id="pumpsPage" class="page"><div class="heading"><span class="eyebrow">DISPENSER CONTROL</span><h1>Status Dispenser</h1><p>Kelola status operasional setiap dispenser.</p></div><div id="pumpCards" class="card-grid"></div></section>
+
+      <section id="historyPage" class="page">
+        <div class="heading row"><div><span class="eyebrow">TRANSACTION LOG</span><h1>Riwayat Transaksi</h1><p>Telusuri seluruh aktivitas penjualan BBM.</p></div><button id="exportHistory" class="btn btn-secondary">Export CSV</button></div>
+        <article class="panel"><div class="filters"><input id="searchInput" placeholder="Cari ID, produk, operator, kendaraan"><select id="paymentFilter"><option value="">Semua pembayaran</option><option>Tunai</option><option>QRIS</option><option>Kartu Debit</option><option>Kartu Kredit</option><option>Fleet Card</option></select></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Tanggal</th><th>Operator</th><th>Produk</th><th>Dispenser</th><th>Liter</th><th>Total</th><th>Pembayaran</th><th>Kendaraan</th></tr></thead><tbody id="historyTable"></tbody></table></div></article>
+      </section>
+
+      <section id="reportsPage" class="page">
+        <div class="heading row"><div><span class="eyebrow">BUSINESS REPORT</span><h1>Laporan Penjualan</h1><p>Ringkasan performa berdasarkan data transaksi.</p></div><button id="exportReport" class="btn btn-primary">Download CSV</button></div>
+        <div class="stats"><article><small>Total Pendapatan</small><strong id="repRevenue">Rp0</strong><span>Seluruh transaksi</span></article><article><small>Total Volume</small><strong id="repLiters">0 L</strong><span>Seluruh produk</span></article><article><small>Jumlah Transaksi</small><strong id="repCount">0</strong><span>Transaksi tercatat</span></article><article><small>Rata-rata</small><strong id="repAverage">Rp0</strong><span>Per transaksi</span></article></div>
+        <div class="grid two"><article class="panel"><div class="panel-head"><div><span class="eyebrow">PRODUK</span><h3>Kontribusi Penjualan</h3></div></div><div id="productReport" class="report-list"></div></article><article class="panel"><div class="panel-head"><div><span class="eyebrow">PEMBAYARAN</span><h3>Metode Pembayaran</h3></div></div><div id="paymentReport" class="payment-list"></div></article></div>
+      </section>
+
+      <footer>NusaFuel SPBU Management System • Developed for Edy Gunawan • © 2026</footer>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal">×</button><div id="modalBody"></div></div></div>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

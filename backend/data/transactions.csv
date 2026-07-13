@@ -1,0 +1,2 @@
+id,timestamp,operator,fuelId,fuelName,pumpId,liters,price,total,paymentMethod,vehicleNumber
+"TRX-260713-001","2026-07-13T00:01:51.836951500Z","admin","F95","Bensin RON 95","P01","9.0","14500.0","130500.0","Tunai","DK 8080 AB"
